@@ -1,0 +1,195 @@
+/* Phone-first, plain, high-contrast, large type.
+   Layout follows mobile web apps (YouTube / TikTok / RedNote mobile):
+   full-height screen, sticky top bar, main actions in the bottom thumb zone,
+   fixed bottom action bar, safe-area padding for notches and home bars. */
+:root {
+  --text: #1f1f1f;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --blue: #0b57d0;
+  --blue-press: #0842a0;
+  --bg: #ffffff;
+  --warn-bg: #fce8e6;
+  --warn-line: #c5221f;
+  --warn-text: #8c1d18;
+  --soft-bg: #f1f3f4;
+  --col: 560px;          /* content column on wide screens */
+  --bar-h: 88px;         /* bottom action bar height (without safe area) */
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+body[data-screen="result"] { padding-bottom: calc(var(--bar-h) + var(--safe-b)); }
+
+button {
+  font: inherit; color: inherit; cursor: pointer;
+  touch-action: manipulation;            /* no double-tap zoom delay */
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+}
+button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* ---------- Top bar (sticky) ---------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
+}
+.langs { display: flex; justify-content: center; max-width: var(--col); margin: 0 auto; }
+.langs button {
+  flex: 1; background: none; border: 0;
+  padding: 10px 6px; min-height: 52px;
+  font-size: 17px; color: var(--muted);
+  border-bottom: 3px solid transparent;
+}
+.langs button[aria-current="true"] { color: var(--text); font-weight: 600; border-bottom-color: var(--blue); }
+
+/* ---------- Screens ---------- */
+.screen {
+  flex: 1;
+  width: 100%;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 20px max(18px, env(safe-area-inset-left)) 12px;
+  display: flex;
+  flex-direction: column;
+}
+.screen[hidden] { display: none; }
+
+h1 { font-size: clamp(26px, 7.5vw, 34px); font-weight: 600; line-height: 1.25; margin: 12px 0 8px; letter-spacing: -0.01em; }
+.lead { color: var(--muted); margin: 0 0 24px; font-size: clamp(18px, 5vw, 20px); }
+
+/* Home: buttons sit in the bottom thumb zone on tall phones */
+.actions { margin-top: auto; padding-top: 8px; }
+
+/* ---------- Big buttons ---------- */
+.big {
+  width: 100%;
+  min-height: 96px;
+  display: flex; align-items: center; gap: 18px;
+  padding: 16px 20px;
+  margin: 0 0 14px;
+  border-radius: 16px;
+  text-align: left;
+  font-size: clamp(21px, 6vw, 24px);
+  transition: background-color .1s;
+}
+.big b { display: block; font-weight: 600; line-height: 1.25; }
+.big small { display: block; font-size: 17px; font-weight: 400; margin-top: 2px; line-height: 1.3; }
+.big .ic { width: 40px; height: 40px; flex: none; }
+
+.primary { background: var(--blue); color: #fff; border: 0; }
+.primary small { color: #d3e3fd; }
+.primary:active { background: var(--blue-press); }
+.secondary { background: #fff; color: var(--text); border: 2px solid var(--line); }
+.secondary small { color: var(--muted); }
+.secondary .ic { color: var(--blue); }
+.secondary:active { background: var(--soft-bg); }
+
+.note {
+  display: flex; gap: 10px; align-items: flex-start;
+  color: var(--muted); font-size: 17px; margin: 10px 0 0;
+}
+.ic-s { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+
+/* ---------- Busy ---------- */
+#busy { justify-content: center; }
+.preview {
+  display: block; width: 100%;
+  max-height: 55vh; max-height: 55dvh;
+  object-fit: contain; border-radius: 12px; background: var(--soft-bg);
+}
+.loading { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 24px; margin-top: 28px; text-align: center; }
+.dots { display: inline-flex; gap: 7px; flex: none; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--blue); animation: pulse 1.2s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: .2s; }
+.dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes pulse { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: .7; } }
+
+/* ---------- Result ---------- */
+.warn {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--warn-bg); border-left: 6px solid var(--warn-line);
+  color: var(--warn-text); padding: 16px 16px; border-radius: 8px; margin: 0 0 20px;
+}
+.warn[hidden] { display: none; }
+.warn .ic { width: 36px; height: 36px; flex: none; }
+.warn b { font-size: 24px; display: block; line-height: 1.25; }
+.warn p { margin: 4px 0 0; font-size: clamp(19px, 5.4vw, 21px); color: var(--text); }
+.warn.soft { background: var(--soft-bg); border-left-color: var(--muted); color: var(--text); margin-top: 12px; }
+
+.answer h2 { font-size: 17px; font-weight: 600; color: var(--muted); margin: 18px 0 2px; }
+.answer h2:first-child { margin-top: 0; }
+.answer p { font-size: clamp(20px, 5.8vw, 24px); margin: 0; overflow-wrap: anywhere; }
+.answer .action { font-weight: 600; }
+.answer { margin-bottom: 16px; }
+
+.thumb { display: block; width: 88px; height: 88px; object-fit: cover; border-radius: 8px; margin: 8px 0 0; border: 1px solid var(--line); }
+
+/* Fixed bottom action bar (like a mobile app's bottom bar, but two big buttons) */
+.actionbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  padding: 10px max(12px, calc((100% - var(--col)) / 2 + 12px)) calc(10px + var(--safe-b));
+}
+.bar-btn {
+  min-height: calc(var(--bar-h) - 20px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  border-radius: 14px; padding: 6px 8px;
+  font-size: clamp(16px, 4.6vw, 19px); text-align: center; line-height: 1.2;
+}
+.bar-btn b { font-weight: 600; }
+.bar-btn .ic { width: 30px; height: 30px; }
+
+/* ---------- Footer ---------- */
+.foot {
+  text-align: center; color: var(--muted); font-size: 15px;
+  padding: 10px 20px calc(14px + var(--safe-b));
+  max-width: var(--col); margin: 0 auto;
+}
+body[data-screen="result"] .foot { padding-bottom: 14px; }
+body[data-screen="busy"] .foot { display: none; }
+
+/* ---------- Responsive ---------- */
+/* Small phones (iPhone SE, older Androids) */
+@media (max-width: 360px) {
+  body { font-size: 18px; }
+  .big { min-height: 84px; gap: 14px; padding: 14px 16px; }
+  .big .ic { width: 34px; height: 34px; }
+  .big small { font-size: 15px; }
+  .langs button { font-size: 15px; }
+}
+
+/* Phone held sideways / very short screens: buttons side by side, no bottom push */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --bar-h: 72px; }
+  .actions { margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .actions .big { margin: 0; min-height: 80px; }
+  h1 { margin-top: 4px; }
+  .lead { margin-bottom: 12px; }
+  .preview { max-height: 45vh; }
+}
+
+/* Tablets and desktops: same single column, centred, a little more air */
+@media (min-width: 720px) {
+  .screen { padding-top: 40px; }
+  .actions { margin-top: 24px; }
+  h1 { font-size: 36px; }
+}

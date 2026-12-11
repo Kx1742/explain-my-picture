@@ -1,0 +1,16 @@
+# Secrets
+.env
+**/.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated / local-only
+test_set/raw/
+test_set/src/
+eval/results/
+.vercel/
+
+# Personal planning notes (not part of the public project)
+Project_Plan_Picture_Explainer.md
